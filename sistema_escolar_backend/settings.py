@@ -39,7 +39,9 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:4200',
     'http://localhost:49476',
-    'https://sistema-escolar-frontend-theta.vercel.app/login'
+    'https://sistema-escolar-frontend-theta.vercel.app',
+    'https://sistema-escolar-frontend-git-main-alfred1910.vercel.app',
+    'https://sistema-escolar-frontend-edxbvdrlw-alfred1910.vercel.app',
 ]
 CORS_ALLOW_CREDENTIALS = True
 
