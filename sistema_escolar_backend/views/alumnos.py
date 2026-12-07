@@ -8,6 +8,7 @@ from rest_framework import generics
 from rest_framework import status
 from rest_framework.response import Response
 from django.contrib.auth.models import Group
+from django.shortcuts import get_object_or_404
 from sistema_escolar_backend.views.comun import (
     CAMPOS_USUARIO, respuesta_faltantes, a_fecha, mayusculas
 )
@@ -28,6 +29,12 @@ class AlumnosView(generics.CreateAPIView):
         if self.request.method in ['GET', 'PUT', 'DELETE']:
             return [permissions.IsAuthenticated()]
         return []  # POST no requiere autenticación
+    
+    # Obtener alumno por ID (GET /alumnos/?id=)
+    def get(self, request, *args, **kwargs):
+        alumno = get_object_or_404(Alumnos, id=request.GET.get("id"))
+        alumno_data = AlumnoSerializer(alumno, many=False).data
+        return Response(alumno_data, status=200)
 
     #Registrar nuevo usuario alumno
     @transaction.atomic
