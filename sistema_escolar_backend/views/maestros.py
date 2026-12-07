@@ -10,7 +10,7 @@ from rest_framework.response import Response
 from django.contrib.auth.models import Group
 from django.utils import timezone
 from sistema_escolar_backend.views.comun import (
-    CAMPOS_USUARIO, respuesta_faltantes, a_fecha, mayusculas, rol_de, prohibido, buscar_perfil
+CAMPOS_USUARIO, respuesta_faltantes, a_fecha, mayusculas, rol_de, prohibido, buscar_perfil
 )
 
 ROL = "maestro"
@@ -30,11 +30,11 @@ class MaestrosAll(generics.CreateAPIView):
         return Response(lista, 200)
     
 class MaestrosView(generics.CreateAPIView):
-    # Permisos por método (sobrescribe el comportamiento default)
-    # Verifica que el usuario esté autenticado para las peticiones GET, PUT y DELETE
+# Permisos por método (sobrescribe el comportamiento default)
+# Verifica que el usuario esté autenticado para las peticiones GET, PUT y DELETE
     def get_permissions(self):
         if self.request.method in ['GET', 'PUT', 'DELETE']:
-            return [permissions.IsAuthenticated()]
+         return [permissions.IsAuthenticated()]
         return []  # POST no requiere autenticación
 
     #Obtener un maestro por id (GET /maestros/?id=)
@@ -80,8 +80,8 @@ class MaestrosView(generics.CreateAPIView):
         maestro.update = timezone.now()
         maestro.save()
         return Response({"message": "Maestro actualizado correctamente", "maestro": MaestroSerializer(maestro).data}, 200)
-
-    #Eliminar por completo un maestro y su usuario (DELETE /maestros/?id=)
+    
+     #Eliminar por completo un maestro y su usuario (DELETE /maestros/?id=)
     @transaction.atomic
     def delete(self, request, *args, **kwargs):
         maestro, error = buscar_perfil(Maestros, request.query_params.get("id"))
@@ -121,8 +121,8 @@ class MaestrosView(generics.CreateAPIView):
                                         is_active = True)
             user.set_password(password)
             user.save()
-
-            # El rol lo define el servidor, no el cliente
+            
+             # El rol lo define el servidor, no el cliente
             group, created = Group.objects.get_or_create(name=ROL)
             group.user_set.add(user)
             #Create a profile for the user

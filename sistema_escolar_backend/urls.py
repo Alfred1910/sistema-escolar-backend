@@ -10,14 +10,14 @@ from sistema_escolar_backend.views import maestros
 from sistema_escolar_backend.views import graficas
 
 urlpatterns = [
-    #Panel de administración de Django
+      #Panel de administración de Django
         path('panel/', admin.site.urls),
     #Create Admin
         path('admin/', administradores.AdminView.as_view()),
     #Admin Data
         path('lista-admins/', administradores.AdminAll.as_view()),
     #Edit Admin
-        #path('admins-edit/', administradores.AdminsViewEdit.as_view())
+    #path('admins-edit/', administradores.AdminsViewEdit.as_view())
     #Create Alumno
         path('alumnos/', alumnos.AlumnosView.as_view()),
     #Alumno Data
@@ -30,7 +30,7 @@ urlpatterns = [
         path('estadisticas/', graficas.EstadisticasView.as_view()),
     #Login
         path('login/', auth.CustomAuthToken.as_view()),
-    #Verificar sesión
+     #Verificar sesión
         path('verificar-sesion/', auth.VerificarSesion.as_view()),
     #Logout
         path('logout/', auth.Logout.as_view())

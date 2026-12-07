@@ -1,0 +1,6 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/sistema_backend/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/sistema_backend/Lib/site-packages"
+  ]
+}
