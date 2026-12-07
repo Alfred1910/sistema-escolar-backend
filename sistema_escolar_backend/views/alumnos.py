@@ -76,3 +76,33 @@ class AlumnosView(generics.CreateAPIView):
                                             ocupacion= request.data.get("ocupacion"))
             return Response({"Alumno creado con ID= ": alumno.id }, 201)
         return Response(user.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    # Actualizar datos de un alumno (PUT /alumnos/)
+    @transaction.atomic
+    def put(self, request, *args, **kwargs):
+        alumno = get_object_or_404(Alumnos, id=request.data["id"])
+        alumno.matricula = request.data["matricula"]
+        alumno.fecha_nacimiento = request.data["fecha_nacimiento"]
+        alumno.curp = request.data["curp"].upper()
+        alumno.rfc = request.data["rfc"].upper()
+        alumno.edad = request.data["edad"]
+        alumno.telefono = request.data["telefono"]
+        alumno.ocupacion = request.data["ocupacion"]
+        alumno.save()
+
+        user = alumno.user
+        user.first_name = request.data["first_name"]
+        user.last_name = request.data["last_name"]
+        user.save()
+
+        return Response({"message": "Alumno actualizado correctamente"}, status=200)
+
+    # Eliminar alumno (DELETE /alumnos/?id=)
+    @transaction.atomic
+    def delete(self, request, *args, **kwargs):
+        alumno = get_object_or_404(Alumnos, id=request.GET.get("id"))
+        try:
+            alumno.user.delete()
+            return Response({"details": "Alumno eliminado"}, status=200)
+        except Exception as e:
+            return Response({"details": "Algo pasó al eliminar"}, status=400)
